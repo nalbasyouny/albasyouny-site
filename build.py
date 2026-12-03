@@ -6,6 +6,7 @@ OUT = Path(__file__).resolve().parent
 YT = "https://www.youtube.com/@MALBASYOUNY"
 FB = "https://www.facebook.com/ALBASYOUNYM"
 EMAIL = "waelsrs@hotmail.com"
+DONATE = "https://www.gofundme.com/f/support-the-young-palestinian-singer-from-Gaza"
 
 PLAY = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>'
 ICON_YT = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>'
@@ -119,7 +120,7 @@ def page(filename, title, description, body, active):
     <p class="copyright">© <span data-year>2026</span> محمد وائل البسيوني</p>
   </div>
 </footer>
-<div class="mobile-support"><span>ادعم محمد ومبادراته</span><a class="btn btn-support" href="support.html">ادعم الآن</a></div>
+<div class="mobile-support"><span>ادعم محمد</span><a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a></div>
 <div class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مشغّل الفيديو">
   <div class="modal-backdrop"></div>
   <div class="modal-dialog">
@@ -207,10 +208,10 @@ home = f'''
     <div class="support-band reveal">
       {wave(18)}
       <div>
-        <h2>ادعم محمد ومبادراته</h2>
-        <p>دعمك بيساعد محمد يكمّل فنه من غزة، وبيوصل مي وأكل لعائلات نازحة حوله.</p>
+        <h2>ادعم محمد</h2>
+        <p>بيته والاستوديو تبعه تدمّروا بالحرب. تبرّعك بيساعده يكمّل دراسة الموسيقى ويبني استوديو جديد يعيل منه عيلته.</p>
       </div>
-      <a class="btn btn-support" href="support.html">كيف بقدر أدعم</a>
+      <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع عبر GoFundMe</a>
     </div>
   </div>
 </section>
@@ -239,7 +240,7 @@ about = f'''
       </ol></div>
       <div class="hero-actions" style="margin-top:3rem">
         <a class="btn btn-primary" href="works.html">شاهد أعمالي</a>
-        <a class="btn btn-ghost" href="support.html">ادعم مبادراتي</a>
+        <a class="btn btn-ghost" href="support.html">ادعمني</a>
       </div>
     </div>
   </div>
@@ -271,35 +272,35 @@ works_page = f'''
 # ---------------- Support ----------------
 ICON_MIC = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
 ICON_DROP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>'
+ICON_CAP = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
 ICON_HOME = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg>'
 support = f'''
 <section class="page-hero">
   <div class="wrap">
-    <h1 class="reveal">ادعم محمد ومبادراته</h1>
-    <p class="reveal">الحرب ما وقّفت حياة الناس بس، وقّفت أحلامهم كمان. دعمك بيساعد محمد يكمّل فنه، وبيوصل مساعدات لعائلات نازحة حوله.</p>
+    <h1 class="reveal">ادعم محمد</h1>
+    <p class="reveal">الحرب دمّرت بيت محمد والاستوديو اللي كان يسجّل فيه. تبرّعك بيساعده يبني حياة جديدة هو وعيلته، ويكمّل طريقه بالموسيقى.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <div class="section-head reveal"><h2>وين بيروح دعمك</h2></div>
     <div class="ways">
-      <div class="way reveal">{ICON_MIC}<h3>الفن</h3><p>معدات تسجيل وتصوير، وإنتاج أغاني وكليبات جديدة.</p></div>
-      <div class="way reveal">{ICON_DROP}<h3>مبادرة البسيوني</h3><p>مشاريع سقيا المي وتوزيع سلات غذائية على العائلات النازحة.</p></div>
-      <div class="way reveal">{ICON_HOME}<h3>العائلة</h3><p>احتياجات المعيشة اليومية بظروف النزوح.</p></div>
+      <div class="way reveal">{ICON_CAP}<h3>دراسة الموسيقى</h3><p>يكمّل محمد دراسته الموسيقية برا، ويطوّر صوته وموهبته.</p></div>
+      <div class="way reveal">{ICON_MIC}<h3>استوديو جديد</h3><p>بدل الاستوديو اللي تدمّر، مكان يسجّل فيه أغانيه ويشتغل منه.</p></div>
+      <div class="way reveal">{ICON_HOME}<h3>حياة جديدة للعيلة</h3><p>دخل ثابت لمحمد وعيلته بعد ما خسروا بيتهم.</p></div>
     </div>
     <div class="donate-box reveal">
       <div>
-        <strong>تبرّع عبر صفحة الحملة</strong>
-        <p>التبرعات بتروح لحملة رسمية بإدارة [ولي الأمر / الجهة المسؤولة] على منصة [اسم المنصة].</p>
+        <strong>الحملة الرسمية على GoFundMe</strong>
+        <p>«Gaza — Help Mohamad &amp; his Family to build a new life». الحملة باسم محمد البسيوني، والتبرع آمن عبر المنصة.</p>
       </div>
-      <!-- TODO: ضعي رابط الحملة الرسمية مكان # -->
-      <a class="btn btn-support" href="#" rel="noopener">تبرّع الآن</a>
+      <a class="btn btn-support" href="{DONATE}" target="_blank" rel="noopener">تبرّع الآن</a>
     </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>شوف بعينك</h2><p>من المبادرات اللي صارت فعلاً، موثّقة على القناة.</p></div>
+    <div class="section-head reveal"><h2>مبادراته على الأرض</h2><p>حتى بعز الحرب، محمد وعيلته ما وقّفوا يساعدوا الناس حواليهم.</p></div>
     <div class="proof">
       {"".join(f'<article class="work">{video_button(v, t)}<div><h3>{esc(t)}</h3></div></article>' for v, t in [("vtItf9l6WPs", "مبادرة البسيوني الخيرية"), ("0o773geRZkA", "مشروع سُقيا الماء"), ("0VXBQVonhCU", "توزيع سلة غذائية بتبرع يمني")])}
     </div>
@@ -307,7 +308,7 @@ support = f'''
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><h2>دعم بدون فلوس</h2><p>مش كل الناس بتقدر تتبرع، وهاد كمان بيفرق كثير.</p></div>
+    <div class="section-head reveal"><h2>خلّي صوته يوصل</h2><p>مشاركة وحدة ممكن توصّل أغنيته لناس جديدة.</p></div>
     <div class="free-ways">
       <a href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">{ICON_YT}<span><b>اشترك بالقناة</b><small>يوتيوب · Albasyouny TV</small></span></a>
       <a href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span><b>تابع الصفحة</b><small>فيسبوك</small></span></a>
@@ -319,9 +320,9 @@ support = f'''
   <div class="wrap">
     <div class="section-head reveal"><h2>أسئلة شائعة</h2></div>
     <div class="faq">
-      <details><summary>مين بيدير التبرعات؟</summary><p class="answer">الحملة بإدارة [ولي الأمر / الجهة المسؤولة]، لأنه محمد تحت السن القانوني.</p></details>
+      <details><summary>مين بيستلم التبرعات؟</summary><p class="answer">الحملة على GoFundMe باسم محمد البسيوني نفسه، والتبرعات بتروح له ولعيلته مباشرة.</p></details>
+      <details><summary>على شو بتنصرف التبرعات؟</summary><p class="answer">على دراسة محمد للموسيقى برا، واستوديو جديد بدل اللي تدمّر، ومصدر دخل للعيلة.</p></details>
       <details><summary>كيف بعرف إنه المساعدات وصلت؟</summary><p class="answer">بننشر صور وفيديوهات من كل توزيع على قناة يوتيوب وصفحة فيسبوك، متل الفيديوهات اللي فوق.</p></details>
-      <details><summary>بقدر أتبرع لمبادرة معيّنة بس؟</summary><p class="answer">أكيد. ابعتلنا من صفحة التواصل وبنرتّب معك.</p></details>
     </div>
   </div>
 </section>
@@ -341,7 +342,7 @@ contact = f'''
       <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="الاسم" autocomplete="name" required></div>
       <div class="field"><label for="f-email">الإيميل</label><input id="f-email" name="الإيميل" type="email" autocomplete="email" dir="ltr" required><span class="hint">بنرد عليك على هاد الإيميل.</span></div>
       <div class="field"><label for="f-type">نوع الطلب</label>
-        <select id="f-type" name="نوع الطلب"><option>مقابلة صحفية</option><option>تعاون فني</option><option>فعالية أو حفلة</option><option>دعم مبادرة</option><option>إشي ثاني</option></select></div>
+        <select id="f-type" name="نوع الطلب"><option>مقابلة صحفية</option><option>تعاون فني</option><option>فعالية أو حفلة</option><option>دعم وتبرع</option><option>إشي ثاني</option></select></div>
       <div class="field"><label for="f-msg">الرسالة</label><textarea id="f-msg" name="الرسالة" required></textarea></div>
       <div><button class="btn btn-primary" type="submit">ابعت الرسالة</button></div>
     </form>

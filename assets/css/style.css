@@ -395,3 +395,37 @@ button { font: inherit; }
   .js .hero-name .line > span, .js .wave i, .js .hero-media img { transform: none; opacity: 1; }
   .js .reveal-img { clip-path: none; }
 }
+
+/* ---------- Hero idle loop: every 5 seconds ----------
+   A warm light sweeps across the name (right to left, the reading direction),
+   and a ripple runs through the voice wave in the same direction, a beat later. */
+.hero-name .line > span {
+  color: #F6F0E4;
+  background-image: linear-gradient(100deg, #F6F0E4 40%, #F2D3AA 47%, #FFF8EC 50%, #F2D3AA 53%, #F6F0E4 60%);
+  background-size: 300% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.is-loaded .hero.is-live .hero-name .line > span { animation: name-sweep 5s cubic-bezier(.45, .05, .25, 1) 2.6s infinite; }
+.is-loaded .hero.is-live .hero-name .line:nth-child(2) > span { animation-delay: 2.78s; }
+.is-loaded .hero.is-live .wave i { animation: wave-ripple 5s cubic-bezier(.45, .05, .25, 1) infinite; animation-delay: calc(3s + var(--i) * 55ms); }
+.hero:not(.is-live) .hero-name .line > span, .hero:not(.is-live) .wave i { animation-play-state: paused; }
+
+@keyframes name-sweep {
+  0%   { background-position: 0% 0; }
+  32%  { background-position: 100% 0; }
+  100% { background-position: 100% 0; }
+}
+@keyframes wave-ripple {
+  0%   { transform: scaleY(1); }
+  5%   { transform: scaleY(.35); }
+  11%  { transform: scaleY(1.25); }
+  17%  { transform: scaleY(.9); }
+  22%  { transform: scaleY(1); }
+  100% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-name .line > span, .wave i { animation: none !important; }
+}
